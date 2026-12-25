@@ -1,0 +1,106 @@
+.detail {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #e2e2f0;
+  line-height: 1.4;
+}
+
+.row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #5a5a7a;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.description {
+  font-size: 13px;
+  color: #9898b8;
+  line-height: 1.6;
+}
+
+.value {
+  font-size: 13px;
+  color: #c8c8e8;
+}
+
+.priority {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+.low {
+  background: #1e3a2f;
+  color: #4ade80;
+}
+
+.medium {
+  background: #3a2e1a;
+  color: #fbbf24;
+}
+
+.high {
+  background: #3a1a1e;
+  color: #f87171;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #2a2a45;
+  color: #7a7a9a;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.editBtn {
+  padding: 8px 18px;
+  background: #7c6af7;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.editBtn:hover {
+  background: #6a58e0;
+}
