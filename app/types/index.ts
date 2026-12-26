@@ -6,6 +6,7 @@ export interface Card {
   title: string;
   description?: string;
   priority: Priority;
+  velocity?: number;
   columnId: ColumnId;
   createdAt: string;
   tags?: string[];

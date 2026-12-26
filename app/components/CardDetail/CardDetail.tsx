@@ -42,6 +42,13 @@ export default function CardDetail({ card, onEdit, onDelete }: Props) {
           <span className={styles.label}>Créé le</span>
           <span className={styles.value}>{card.createdAt}</span>
         </div>
+
+        {card.velocity && (
+          <div className={styles.section}>
+            <span className={styles.label}>Vélocité</span>
+            <span className={styles.velocityBadge}>{card.velocity}</span>
+          </div>
+        )}
       </div>
 
       {card.tags && card.tags.length > 0 && (

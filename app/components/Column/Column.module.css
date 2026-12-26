@@ -81,6 +81,12 @@
   border-radius: 4px;
 }
 
+.dragOver {
+  background: rgba(124, 106, 247, 0.06);
+  outline: 2px dashed rgba(124, 106, 247, 0.4);
+  border-radius: 6px;
+}
+
 .empty {
   text-align: center;
   padding: 24px 0;

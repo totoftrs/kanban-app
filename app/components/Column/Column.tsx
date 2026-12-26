@@ -1,5 +1,6 @@
 "use client";
 
+import { useDroppable } from "@dnd-kit/core";
 import { Card as CardType, Column as ColumnType } from "@/app/types";
 import Card from "@/app/components/Card/Card";
 import styles from "./Column.module.css";
@@ -10,6 +11,8 @@ interface Props {
 }
 
 export default function Column({ column, onCardClick }: Props) {
+  const { setNodeRef, isOver } = useDroppable({ id: column.id });
+
   return (
     <div className={styles.column}>
       <div className={styles.header}>
@@ -19,7 +22,7 @@ export default function Column({ column, onCardClick }: Props) {
         </div>
         <button className={styles.addBtn} title="Ajouter un ticket">+</button>
       </div>
-      <div className={styles.cards}>
+      <div ref={setNodeRef} className={`${styles.cards} ${isOver ? styles.dragOver : ""}`}>
         {column.cards.map((card) => (
           <Card key={card.id} card={card} onClick={onCardClick} />
         ))}

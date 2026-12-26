@@ -5,10 +5,13 @@ import { ColumnId, Priority } from "@/app/types";
 import { COLUMNS, PRIORITIES } from "@/app/constants/board";
 import styles from "./CardForm.module.css";
 
+const VELOCITIES = [1, 2, 3, 4, 5];
+
 interface FormValues {
   title: string;
   description: string;
   priority: Priority;
+  velocity?: number;
   columnId: ColumnId;
   tags: string;
 }
@@ -25,6 +28,7 @@ export default function CardForm({ onSubmit, onCancel, initialValues }: Props) {
       title: "",
       description: "",
       priority: "medium",
+      velocity: undefined,
       columnId: "today",
       tags: "",
     }
@@ -82,6 +86,22 @@ export default function CardForm({ onSubmit, onCancel, initialValues }: Props) {
               <option key={c.id} value={c.id}>{c.label}</option>
             ))}
           </select>
+        </div>
+      </div>
+
+      <div className={styles.field}>
+        <label className={styles.label}>Vélocité</label>
+        <div className={styles.velocityPicker}>
+          {VELOCITIES.map((v) => (
+            <button
+              key={v}
+              type="button"
+              className={`${styles.velocityBtn} ${values.velocity === v ? styles.velocityBtnActive : ""}`}
+              onClick={() => setValues((prev) => ({ ...prev, velocity: prev.velocity === v ? undefined : v }))}
+            >
+              {v}
+            </button>
+          ))}
         </div>
       </div>
 

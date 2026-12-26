@@ -42,3 +42,8 @@ next-env.d.ts
 
 # notes
 ROADMAP.md
+BACKEND_PLAN.md
+DRAG_AND_DROP.md
+
+# local seed data (personal tickets, not committed)
+app/data/initial.ts

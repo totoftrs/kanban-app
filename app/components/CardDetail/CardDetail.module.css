@@ -83,6 +83,19 @@
   letter-spacing: 0.4px;
 }
 
+.velocityBadge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2a2a45;
+  color: #c8c8e8;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .actions {
   display: flex;
   justify-content: flex-end;

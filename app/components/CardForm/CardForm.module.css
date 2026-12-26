@@ -72,6 +72,35 @@
   padding-right: 30px;
 }
 
+.velocityPicker {
+  display: flex;
+  gap: 8px;
+}
+
+.velocityBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid #35355a;
+  background: #12121f;
+  color: #9898b8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.velocityBtn:hover {
+  border-color: #7c6af7;
+  color: #e2e2f0;
+}
+
+.velocityBtnActive {
+  background: #7c6af7;
+  border-color: #7c6af7;
+  color: #fff;
+}
+
 .actions {
   display: flex;
   justify-content: flex-end;

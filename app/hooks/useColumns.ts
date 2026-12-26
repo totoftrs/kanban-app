@@ -9,6 +9,7 @@ export interface NewCardInput {
   title: string;
   description: string;
   priority: Priority;
+  velocity?: number;
   columnId: ColumnId;
   tags: string;
 }
@@ -41,6 +42,7 @@ export function useColumns() {
       title: input.title.trim(),
       description: input.description.trim() || undefined,
       priority: input.priority,
+      velocity: input.velocity,
       columnId: input.columnId,
       createdAt: new Date().toISOString().slice(0, 10),
       tags: input.tags
@@ -68,6 +70,7 @@ export function useColumns() {
               title: input.title.trim(),
               description: input.description.trim() || undefined,
               priority: input.priority,
+              velocity: input.velocity,
               columnId: input.columnId,
               tags: input.tags
                 ? input.tags.split(",").map((t) => t.trim()).filter(Boolean)
@@ -84,9 +87,20 @@ export function useColumns() {
     setColumns((cols) => cols.map(col => ({
       ...col,
       cards: col.cards.filter(card => card.id !== id)
-    })))
+    })));
   }
 
+  function moveCard(cardId: string, targetColumnId: ColumnId) {
+    setColumns((cols) => {
+      const card = cols.flatMap((c) => c.cards).find((c) => c.id === cardId);
+      if (!card || card.columnId === targetColumnId) return cols;
+      return cols.map((col) => {
+        if (col.id === card.columnId) return { ...col, cards: col.cards.filter((c) => c.id !== cardId) };
+        if (col.id === targetColumnId) return { ...col, cards: [...col.cards, { ...card, columnId: targetColumnId }] };
+        return col;
+      });
+    });
+  }
 
-  return { columns, addCard, updateCard, deleteCard };
+  return { columns, addCard, updateCard, deleteCard, moveCard };
 }
