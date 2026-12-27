@@ -35,6 +35,15 @@
   letter-spacing: 0.4px;
 }
 
+.ticketId {
+  font-size: 10px;
+  font-weight: 600;
+  color: #b8b8d0;
+  letter-spacing: 0.4px;
+  display: block;
+  margin-bottom: 4px;
+}
+
 .title {
   font-size: 13px;
   font-weight: 600;

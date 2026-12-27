@@ -30,10 +30,8 @@ export default function Card({ card, onClick }: Props) {
           ))}
         </div>
       )}
+      <span className={styles.ticketId}>#{card.id}</span>
       <p className={styles.title}>{card.title}</p>
-      {card.description && (
-        <p className={styles.description}>{card.description}</p>
-      )}
       <div className={styles.footer}>
         <span className={`${styles.priority} ${styles[card.priority]}`}>
           {priorityLabel[card.priority]}
